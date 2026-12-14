@@ -28,7 +28,8 @@ struct hnat_desc {
 	u32 entry : 15;
 	u32 filled : 3;
 	u32 crsn : 5;
-	u32 resv1 : 3;
+	u32 ppe_id : 2;
+	u32 resv1 : 1;
 	u32 sport : 4;
 	u32 resv2 : 1;
 	u32 alg : 1;
@@ -48,7 +49,8 @@ struct hnat_desc {
 	u32 is_decap : 1;
 	u32 cdrt : 8;
 	u32 is_decrypt : 1;
-	u32 resv3 : 3;
+	u32 is_pppoe : 1;
+	u32 resv3 : 2;
 	u32 magic_tag_protect : 16;
 } __packed;
 #elif defined(CONFIG_MEDIATEK_NETSYS_RX_V2)
@@ -56,7 +58,8 @@ struct hnat_desc {
 	u32 entry : 15;
 	u32 filled : 3;
 	u32 crsn : 5;
-	u32 resv1 : 3;
+	u32 ppe_id : 2;
+	u32 resv1 : 1;
 	u32 sport : 4;
 	u32 resv2 : 1;
 	u32 alg : 1;
@@ -76,7 +79,7 @@ struct hnat_desc {
 	u32 alg : 1;
 	u32 iface : 8;
 	u32 filled : 3;
-	u32 resv : 1;
+	u32 ppe_id : 1;
 	u32 magic_tag_protect : 16;
 	u32 wdmaid : 8;
 	u32 rxid : 2;
@@ -105,8 +108,10 @@ struct hnat_desc {
 #define skb_hnat_cdrt(skb) (((struct hnat_desc *)((skb)->head))->cdrt)
 #define skb_hnat_is_decrypt(skb) (((struct hnat_desc *)((skb)->head))->is_decrypt)
 #define skb_hnat_is_encrypt(skb) (!skb_hnat_is_decrypt(skb))
+#define skb_hnat_is_pppoe(skb) (((struct hnat_desc *)((skb)->head))->is_pppoe)
 #define skb_hnat_set_cdrt(skb, cdrt) ((skb_hnat_cdrt(skb)) = (cdrt))
 #define skb_hnat_set_is_decrypt(skb, is_dec) ((skb_hnat_is_decrypt(skb)) = is_dec)
+#define skb_hnat_set_is_pppoe(skb, is_pppoe) ((skb_hnat_is_pppoe(skb)) = (is_pppoe))
 #else /* !defined(CONFIG_MEDIATEK_NETSYS_V3) */
 #define skb_hnat_tops(skb) (0)
 #define skb_hnat_is_decap(skb) (0)
@@ -116,8 +121,10 @@ struct hnat_desc {
 #define skb_hnat_cdrt(skb) (0)
 #define skb_hnat_is_decrypt(skb) (0)
 #define skb_hnat_is_encrypt(skb) (0)
+#define skb_hnat_is_pppoe(skb) (0)
 #define skb_hnat_set_cdrt(skb, cdrt)
 #define skb_hnat_set_is_decrypt(skb, is_dec)
+#define skb_hnat_set_is_pppoe(skb, is_pppoe)
 #endif /* defined(CONFIG_MEDIATEK_NETSYS_V3) */
 #define skb_hnat_magic(skb) (((struct hnat_desc *)(skb->head))->magic)
 #define skb_hnat_reason(skb) (((struct hnat_desc *)(skb->head))->crsn)
@@ -142,6 +149,12 @@ struct hnat_desc {
 #define skb_hnat_is_sp(skb) (((struct hnat_desc *)((skb)->head))->is_sp)
 #define skb_hnat_hf(skb) (((struct hnat_desc *)((skb)->head))->hf)
 #define skb_hnat_amsdu(skb) (((struct hnat_desc *)((skb)->head))->amsdu)
+
+#define skb_hnat_ppe_id(skb) (((struct hnat_desc *)((skb)->head))->ppe_id)
+#define skb_hnat_set_ppe_id(skb, ppe_id) (skb_hnat_ppe_id(skb) = (ppe_id))
+#define skb_hnat_ppe(skb)						\
+	(skb_hnat_ppe_id(skb) < CFG_PPE_NUM ? skb_hnat_ppe_id(skb) : 0)
+
 #define headroom_iface(h) (h.iface)
 #define headroom_ppe1(h)						\
 		((headroom_iface(h) == FOE_MAGIC_GE_LAN2 ||		\
@@ -165,6 +178,7 @@ struct hnat_desc {
 #define is_unreserved_port(hdr)						       \
 	((ntohs(hdr->source) > 1023) && (ntohs(hdr->dest) > 1023))
 
+#define MODEM_TO_CPU 0x0
 #define TTL_0 0x02
 #define HAS_OPTION_HEADER 0x03
 #define NO_FLOW_IS_ASSIGNED 0x07
@@ -190,6 +204,7 @@ struct hnat_desc {
 #define HIT_PRE_BIND 0x1A
 #define HIT_BIND_PACKET_SAMPLING 0x1B
 #define HIT_BIND_EXCEED_MTU 0x1C
+#define PKT_FWD_WITHOUT_PPE 0x1E
 #define IPVERSION_V4 0x04
 #define IPVERSION_V6 0x06
 

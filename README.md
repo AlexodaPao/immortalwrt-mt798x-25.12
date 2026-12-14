@@ -6,7 +6,7 @@ This repository is worked on ImmortalWrt with MTK OpenWrt Feeds patches imported
 
 ## Commit Cutoff Revisions
 
-### ImmortalWrt: [b4efc93](https://github.com/immortalwrt/immortalwrt/commit/b4efc93f5b40529881058b709869c04c393be95f)
+### ImmortalWrt: [7e9c221](https://github.com/immortalwrt/immortalwrt/commit/7e9c221aed5a738a24d2665dc80184a84c9ec595)
 
 ```
 Merge Official Source
@@ -14,20 +14,20 @@ Merge Official Source
 Signed-off-by: Tianling Shen <cnsztl@immortalwrt.org>
 ```
 
-### MTK OpenWrt Feeds: [64e3431](https://git01.mediatek.com/plugins/gitiles/openwrt/feeds/mtk-openwrt-feeds/+/64e34317a7a999400445eb244678d99d18914fda)
+### MTK OpenWrt Feeds: [fed7034](https://github.com/mediatek/mtk-openwrt-feeds/commit/fed7034f0330ac62f9777396f0dd14e4bbca7ce8)
 
 ```
-[][kernel-6.12][common][eth][Update Airoha AN8811HB 2.5G PHY driver to v1.0.3]
+[kernel-6.12][common][mmc][Add emmc support for mt7986]
 
 [Description]
-*** Too long for revision, see link above ***
+Add emmc support for mt7986 on OpenWrt25.12 kernel-6.12.
+1) Add mt7986 emmc dtso
+2) Add dtso compile option in filogic.mk
 
-[Release-log]
+[Info to Customer]
 N/A
 
-
-Change-Id: I5d85702e3fc347b5ce6f93efdcbf2bd9847ef188
-Reviewed-on: https://gerrit.mediatek.inc/c/openwrt/feeds/mtk_openwrt_feeds/+/12385519
+Change-Id: I91cb3d72b4c7f19e3e94f0daea5f5a9bce3f6796
 ```
 
 ### l1parser: [081bb31](https://github.com/chasey-dev/l1parser/commit/081bb31211efc74594d25bfd1bb5811f3408a205)

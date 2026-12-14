@@ -130,8 +130,9 @@ struct hnat_mcast_group_info {
 };
 
 enum hnat_npu_mcast_dest {
-	HNAT_NPU_MCAST_DEST_SWITCH = 0,
-	HNAT_NPU_MCAST_DEST_LAN,
+	HNAT_NPU_MCAST_DEST_SWITCH = 1,
+	HNAT_NPU_MCAST_DEST_LAN,	/* pse 15 eth2 gdm3 */
+	HNAT_NPU_MCAST_DEST_WAN,	/* pse 2 eth1 */
 	HNAT_NPU_MCAST_DEST_MAX,
 };
 
@@ -159,6 +160,8 @@ struct npu_hnat_mcast_ops {
 #define DMAC_TO_HI16(dmac) ((dmac[0] << 8) | dmac[1])
 #define DMAC_TO_LO32(dmac) ((dmac[2] << 24) | (dmac[3] << 16) | (dmac[4] << 8) | dmac[5])
 
+int hnat_mcast_ser_handle(void);
+int hnat_mcast_mcport_ppse_map_init(u32 ppe_id);
 int hnat_mcast_enable(u32 ppe_id);
 int hnat_mcast_disable(void);
 void hnat_mcast_ifdown_handle(int ifindex);

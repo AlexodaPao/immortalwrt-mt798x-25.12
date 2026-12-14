@@ -73,6 +73,31 @@
 		"HT_TxStream",
 		"WdsEnable"
 	],
+	"QUICK_DEVICE_CFGS": {
+		"Channel": { "option": "channel" },
+		"PERCENTAGEenable": { "option": "txpower", "command": "PercentageCtrl" },
+		"TxPower": { "option": "txpower", "command": "PowerDropCtrl" }
+	},
+	"QUICK_AP_CFGS": {
+		"SSID": { "option": "ssid", "refresh_ssid": true },
+		"WPAPSK": { "option": "key", "refresh_ssid": true },
+		"HideSSID": { "option": "hidden", "refresh_ssid": true },
+		"NoForwarding": { "option": "isolate" },
+		"FragThreshold": { "option": "frag" },
+		"RTSThreshold": { "option": "rts" },
+		"HT_AMSDU": { "option": "amsdu", "command": "HtAmsdu", "refresh_ssid": true },
+		"HT_AutoBA": { "option": "autoba", "command": "HtAutoBa", "refresh_ssid": true },
+		"WmmCapable": { "option": "wmm", "refresh_ssid": true },
+		"RRMEnable": { "option": "ieee80211k", "command": "RrmEnable" },
+		"RekeyInterval": { "option": "wpa_group_rekey" },
+		"APSDCapable": { "option": "uapsd", "command": "UAPSDCapable" },
+		"MuOfdmaDlEnable": { "option": "ofdma_dl", "command": "muru_dl_enable", "refresh_ssid": true },
+		"MuOfdmaUlEnable": { "option": "ofdma_ul", "command": "muru_ul_enable", "refresh_ssid": true },
+		"MuMimoDlEnable": { "option": "mumimo_dl", "command": "mu_dl_enable", "refresh_ssid": true },
+		"MuMimoUlEnable": { "option": "mumimo_ul", "command": "mu_ul_enable", "refresh_ssid": true },
+		"AccessPolicy": { "option": "macfilter" },
+		"AccessControlList": { "option": "maclist" }
+	},
 	"IWPRIV_AP_CFGS": {
 		"kicklow": [ "KickStaRssiLow", "0" ],
         "assocthres": [ "AssocReqRssiThres", "0" ]
@@ -110,7 +135,7 @@
         "CO": [ 0, 0 ], "CR": [ 1, 0 ], "CY": [ 1, 1 ], "CZ": [ 1, 2 ],
         "DE": [ 1, 1 ], "DK": [ 1, 1 ], "DO": [ 0, 0 ], "DZ": [ 1, 0 ],
         "EC": [ 1, 0 ], "EG": [ 1, 2 ], "EE": [ 1, 1 ], "ES": [ 1, 1 ],
-        "FI": [ 1, 1 ], "FR": [ 1, 2 ], "GE": [ 1, 2 ], "GB": [ 1, 1 ],
+        "FI": [ 1, 1 ], "FR": [ 1, 1 ], "GE": [ 1, 2 ], "GB": [ 1, 1 ],
         "GR": [ 1, 1 ], "GT": [ 0, 0 ], "HN": [ 1, 0 ], "HK": [ 1, 0 ],
         "HU": [ 1, 1 ], "HR": [ 1, 2 ], "IS": [ 1, 1 ], "IN": [ 1, 0 ],
         "ID": [ 1, 4 ], "IR": [ 1, 4 ], "IE": [ 1, 1 ], "IL": [ 1, 0 ],
